@@ -3,7 +3,7 @@ import { Wallet, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
-
+import {ConnectButton} from "@rainbow-me/rainbowkit";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -78,10 +78,10 @@ const Header = () => {
 
         {/* Connect Wallet Button */}
         <div className="flex items-center space-x-4">
-          <Button variant="wallet" size="lg" className="hidden md:flex">
-            <Wallet className="w-4 h-4" />
-            Connect Wallet
-          </Button>
+          {/* 🔥 Este es el botón funcional de RainbowKit */}
+          <div className="hidden md:flex">
+            <ConnectButton showBalance={false} accountStatus="address" />
+          </div>
 
           {/* Mobile Menu Button */}
           <Button
@@ -154,10 +154,10 @@ const Header = () => {
             >
               Governance
             </Link>
-            <Button variant="wallet" size="lg" className="w-full mt-4">
-              <Wallet className="w-4 h-4" />
-              Connect Wallet
-            </Button>
+             {/* 🔥 Botón funcional también en versión móvil */}
+            <div className="w-full mt-4 flex justify-center">
+              <ConnectButton showBalance={false} />
+            </div>
           </nav>
         </div>
       )}
